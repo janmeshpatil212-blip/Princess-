@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Hyperlink Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding-top: 100px;
+    }a {
+  font-size: 24px;
+  text-decoration: none;
+  color: #0077ff;
+  cursor: pointer;
+}
+
+#box {
+  width: 160px;
+  height: 160px;
+  background: #ff69b4;
+  margin: 40px auto;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+  transition: transform 1.4s ease, background 1.4s, box-shadow 1.4s;
+}
+
+/* Animation class */
+.animate {
+  transform: scale(1.8) rotate(720deg);
+  background: #ffe6f2;
+  box-shadow: 0 0 40px rgba(255, 20, 147, 0.9);
+}
+
+  </style>
+</head>
+<body>
+  <h1>Happy National Princess Day, My Shri 👑</h1>
+  <a id="trigger">Click Here, My Princess</a>  <div id="box"></div>  <script>
+    const link = document.getElementById('trigger');
+    const box = document.getElementById('box');
+
+    link.addEventListener('click', () => {
+      box.classList.toggle('animate');
+    });
+  </script>  <p style="font-size:20px; margin-top:30px; color:#ff1493; font-weight:bold;">Shri, my sweetest princess — Happy National Princess Day 👑<br>You inspire me in ways I never thought possible. Your kindness softens my world, your strength lifts me, and your heart… it’s pure magic. Every day, you give me a reason to smile, to grow, to dream. Today is your day — and I’m lucky I get to celebrate *you*.</p>  <script>
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤';
+      heart.style.position = 'fixed';
+      heart.style.bottom = '-20px';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+      heart.style.color = '#ff1493';
+      heart.style.opacity = 0.8;
+      heart.style.animation = 'rise 4s linear forwards';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 500);
+
+    // Petals animation
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.innerHTML = '❀';
+      petal.style.position = 'fixed';
+      petal.style.top = '-20px';
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.fontSize = '24px';
+      petal.style.opacity = 0.7;
+      petal.style.color = '#ff69b4';
+      petal.style.animation = 'fall 5s linear forwards';
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 5000);
+    }
+    setInterval(createPetal, 800);
+
+    // Glow shimmer on hyperlink
+    const trigger = document.getElementById('trigger');
+    trigger.style.animation = 'glow 2s infinite alternate';
+  </script>  <style>
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-150px); opacity: 0; }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 0.7; }
+      100% { transform: translateY(200px); opacity: 0; }
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff69b4; color:#ff1493; }
+      100% { text-shadow: 0 0 15px #ff1493; color:#ff69b4; }
+    }
+  </style>  <!-- Princess Surprise Popup -->  <div id="popup" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:1000; backdrop-filter:blur(4px);">
+    <div style="background:#ffe6f2; padding:30px; border-radius:20px; text-align:center; box-shadow:0 0 20px pink; max-width:90%;">
+      <h2 style="color:#ff1493; font-size:28px;">Surprise, My Princess Shri 👑</h2>
+      <p style="color:#d63384; font-size:18px;">Today is your day, and the whole world should pause to adore you.</p>
+      <button onclick="closePopup()" style="margin-top:15px; padding:10px 20px; border:none; background:#ff1493; color:white; border-radius:10px; font-size:16px; cursor:pointer;">Continue</button>
+    </div>
+  </div>  <!-- Personalized Decorative Message -->  <div style="margin-top:40px; text-align:center;">
+    <h2 style="font-size:28px; color:#ffb3e6; text-shadow:0 0 10px #ff4dc4;"><span id=\"shriName\"></span> 👑</h2>
+    <p style="max-width:600px; margin:10px auto; font-size:18px; color:#ffd6f2; line-height:1.6; text-shadow:0 0 8px #ff69b4;">
+      You are the softest part of my days and the strongest part of my heart.  
+      Your kindness feels like a warm sunrise, and your strength shines brighter than the stars in this night sky.  
+      Shri, you don’t just inspire me — you steady me, you lift me, you make me believe in gentler worlds.  
+      Tonight, this whole universe glows for you, because *you* are my universe. 💖
+    </p>
+  </div>  <!-- Background Music -->  <audio id="bgm" autoplay loop>
+    <!-- Add your music link below or leave silent -->
+    <source src="" type="audio/mp3">
+  </audio>  <script>
+    // Close popup
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    // Glitter mouse trail
+    document.addEventListener('mousemove', function(e) {
+      const sparkle = document.createElement('div');
+      sparkle.textContent = '✨';
+      sparkle.style.position = 'fixed';
+      sparkle.style.left = e.pageX + 'px';
+      sparkle.style.top = e.pageY + 'px';
+      sparkle.style.pointerEvents = 'none';
+      sparkle.style.animation = 'fade 1s linear forwards';
+      sparkle.style.fontSize = '20px';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    });
+  </script>  <style>
+    /* Night-sky background */
+    body {
+      background: linear-gradient(#0d0221, #32054f, #52086d);
+      color: white;
+    }
+
+    @keyframes fade {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-20px); }
+    }
+  </style>  <script>
+    // Letter-by-letter name reveal
+    const nameText = "For My Princess Shri 👑";
+    let i = 0;
+    function typeName() {
+      if (i < nameText.length) {
+        document.getElementById('shriName').innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeName, 120);
+      }
+    }
+    window.onload = typeName;
+
+    // Twinkling stars
+    function createStar() {
+      const star = document.createElement('div');
+      star.innerHTML = '✦';
+      star.style.position = 'fixed';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      star.style.color = '#ffffffaa';
+      star.style.opacity = 0;
+      star.style.animation = 'twinkle 2s ease-in-out infinite';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 4000);
+    }
+    setInterval(createStar, 300);
+  </script>  <style>
+    /* Magical fade-in */
+    #shriName {
+      animation: fadeIn 3s ease-in-out forwards;
+      color: #ffb3e6;
+      text-shadow: 0 0 15px #ff4dc4;
+      font-size: 28px;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; letter-spacing: 5px; }
+      100% { opacity: 1; letter-spacing: 1px; }
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+  </style></body>
+  </html>
